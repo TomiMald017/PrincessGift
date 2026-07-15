@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Talking about us</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%230069b0' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3 9.24 3 10.91 3.81 12 5.09 13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>">
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+  background: radial-gradient(circle at bottom,#0b1a2a,#02070f);
+  color: white;
+}
+
+/* estrellas animadas */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* pantalla inicio */
+#inicio {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 1;
+}
+
+#inicio h1 {
+  font-size: 60px;
+  margin: 0;
+}
+
+#inicio p {
+  font-size: 22px;
+  opacity: 0.8;
+}
+
+#inicio button {
+  margin-top: 40px;
+  padding: 15px 40px;
+  font-size: 20px;
+  background: #163a5f;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#inicio button:hover {
+  transform: scale(1.1);
+}
+
+/* libro */
+#escena {
+  display: none;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 2000px;
+}
+
+.pagina {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  background: white;
+  color: #333;
+  padding: 40px;
+  box-sizing: border-box;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  display: none;
+  overflow-y: auto;
+  position: relative;
+}
+/* quitar scrollbar visible */
+.pagina::-webkit-scrollbar { display: none; }
+.pagina { -ms-overflow-style: none; scrollbar-width: none; }
+/* numeración de página */
+.pagina .numero {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+}
+
+/* imágenes dentro del libro */
+.pagina img {
+  width: 250px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.controles {
+  position: absolute;
+  bottom: 30px;
+  width: 100%;
+  text-align: center;
+}
+
+.controles button {
+  padding: 10px 20px;
+  margin: 0 10px;
+  border: none;
+  border-radius: 10px;
+  background: #163a5f;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<!-- pantalla de inicio -->
+<div id="inicio">
+  <h1>Feliz cumpleaños ❤️</h1>
+  <p>Hoy te traigo tu regalo, decidí hacer eterna esta historia para revivirla cuando sea.<br>Espero que cada vez que lo leas puedas conectar con la emoción de ese momento.<br> Te amo.</p>
+  <button onclick="abrirLibro()">Nuestra historia</button>
+</div>
+
+<!-- escena del libro -->
+<div id="escena">
+  <div class="pagina" id="pag0">
+    <p>Desde que me dijiste que éste relato sería tu regalo ideal me puse manos a la obra; Sí, estoy comenzando esto un 10 de Marzo faltando 20 días y 3 meses. Quizás esperas mucho de este escrito, yo voy a intentar conectar con las sensaciones día tras día para ser lo más genuino posible, espero no defraudarte, espero encontrar inspiración y espero tener la memoria suficiente para recordar con el detalle más certero cómo, cuándo, dónde y en qué momento todo sucedió. Yo confío en las letras... Te deseo un hermoso cumpleaños princesa <3
+.</p>
+    <div class="numero">- 1 -</div>
+  </div>
+  <div class="pagina" id="pag1">
+    <p>Corría algún momento de Abril en 2025, no recuerdo muy bien qué estaba pensando el Tomás de aquel momento. Quizás se encontraba metido en alguna rutina, en algún juego, en alguna queja de algún cliente o de su gestión anterior pero con una sensación difícil: Un enriedo en la cabeza de sentir que ya no estaba donde quería, donde se sentía cómodo, donde podía ser él mismo. Decía ser feliz pero esa felicidad era TAN momentánea, muy dentro suyo sabía qué hacer y la respuesta ante tantas dudas pero nunca se animó a escucharse ni mucho menos seguir esa idea (primer error). Sesiones de psicología, gastos, rutina, amigos, comida todo se llevaba de alguna forma pero con cierta sensación de agobio de sofocación o como me gusta recordar un BLOQUEO personal y emocional MUY grande.<br>
+
+En un día cualquiera contexto laboral normal, hasta recuerdo en un turno mediodía/siesta llega ante el mostrador, que tantas quejas escucha a diario, una hermosa mujer con un suéter a rayas blanco y negro un jean negro desgastado (en un estilo lavado, no de muy usado) y una borcegos negros. Sostenía una campera entre sus manos y en la espalda colgaba una pequeña mochila (resulta ser infaltable y totalmente trascendental cada vez que sale) que me pregunta por una entrevista laboral. Yo un poco desentendido de la situación le digo que sí, YA llamo a quien iba a darle la entrevista... le paso el paquete a mí, en ese entonces, supervisor pero con una sensación de ¿quién es? esa será la nueva recepcionista? Equis. Continúe con mis actividades como cualquier día normal hasta que recuerdo verla salir por la puerta de rejas diciendo "chau" en voz baja.<br>
+<br>
+Miro a mi supervisor y le pregunto:<br>
++ Ella es la nueva? pregunté <br>
+- Sí, posiblemente. LARA MAZZOCCA.<br>
+- Es novia de uno de mi grupo de amigos, de Juan Martinez ubicas?<br>
++ Claramente no.<br>
+- El hijo de Marisa Toledo.<br>
++ Sé quien es la vieja pero ni idea nunca ví a su hijo.<br>
+- Bueno es novia de él.<br>
++ Ahhhhh.<br>
+
+En mi cabeza solo pasó como un leve destello de decir sí, es linda PERO tiene novio y YO TAMBIÉN estoy de novio asi que *no hay nada de que preocuparse* (segundo error).<br>
++ Cuándo arranca?<br>
+- En la semana viene a capacitarse con vos a la siesta<br>
+<br>
+No recuerdo bien qué día (atino a un miércoles) que llegaste, con un outfit un poco más distinto. Mas relajada, con una calza larga, remera manga larga térmica y remera manga corta arriba. Mucho flow si me lo preguntan. Sacaste de tu infaltable mochila un anotador y comenzamos la capacitación. Te noté muy atenta, muy predispuesta a escucharme, anotabas casi todo lo que te decía; Yo como no podía ser menos recepcionista, te empecé a hacer algunos chistes sencillos para intentar descontracturar un poco tu manera de ser.<br>
+
+Creo que me olvidé de mencionar eso, tu forma de ser. Recuerdo verte sería, siempre recta, tierna, señorita, bien arreglada, super dulce y coqueta, hablabas bajo y casi sin color en la voz.<br>
+
+De algunas cosas había dudas... de otras entendías a la primera. Ese día fui lo más profesional que pude, pasé la data a quién correspondía y le dije.</p>
+    <div class="numero">- 2 -</div>
+  </div>
+  <div class="pagina" id="pag2">
+    <p> 
++Sacó un anotador y estuvo atenta toda la charla, entendió todo. Le tengo fé.<br>
+A lo que me respondió:<br>
+-Si, yo también le tengo fé es bochasa y buena onda<br>
+
++Y ESTÁ *INCREIBLE* <br> Agregué <br>
++Hermano tiene de todo, es linda de cara, tiene culo (lo estuve viendo en la capacitación) huele rico, le falta ahí un punchi de carisma pero eso se arregla rápido. Está de novia decis?<br>
+- Si amigo<br>
++ Y qué onda el novio?<br>
+- Es medio pajerito, muy posesivo, muy territorial, bastantes inseguridades pero qué sé yo ahí andan.<br>
++ Debe ser otra boludita enamorada más de country, de esas que tienen 1 novio y piensan que es para siempre. Seguro debe ser media virga también.<br>
+- Nono, él vive en la Estanzuela, ella no sé bien dónde vive. <br>
++ Bueno equis, tenes el Instagram para verle.<br>
+<br>
+Miré tu perfil y dije: <br>
++no amigo mirá lo que es, un ángel encima está INCREIBLE yo pensé que no tenía tetas pero hoy se ato el pelo y mamita querida.<br>
+-"sisi, anda bien la Laris"<br>
++Lástima el pelotudo del novio (como si yo no estuviera de novio).<br>
+<br>
+La segunda capacitación apareciste con tu cuaderno y con PREGUNTAS PARA HACERME a lo que yo quedé impresionado porque nadie que yo capacité venía con dudas o mucho menos habiendo leído lo de capacitación anterior pero mirá, una alumna aplicada al fin.<br>
+<br>
+No recuerdo muy bien qué ocurrió bien en esa segunda capacitación, seguro entre explicaciones de cómo usar sistema, cómo vender a cierto público y hasta quizás algún rol-play me hacia tiempo para poder sacar información, tantear tu situación actual. Nada zarpado o inapropiado, familia, padres, hermanos. Recuerdo hasta verte dejar tu celu con un fondo de pantalla junto a Juan y mi teoría cobraba más sentido: "Es una boludita enamorada" no quita el hecho que un clavo le pego.<br>
+<br>
+En teoría estabas lista para poder trabajar sola a lo que yo dije bueno joya, así se arregla y empieza a curtirse cómo debe ser. Obvio como buen líder coordinador le hice saber que yo estaba a su disposición si le hiciera falta (asi como los otros receps, feli y fran) también le hice saber que yo ando con el celu casi siempre y si tenía alguna duda que me escribiera a mí (como tiene que ser) yo la iba a poder ayudar en casi todo.<br>
+<br>
+Entre algunos turnos se conversaba bastante o como me gusta llamarlo (recuperaba información) con respecto a tus gustos, tus hobbies, tus obligaciones, tus miedos, alguna charla profunda y filosófica que podamos encontrar de manera rápida y sencilla. Yo? Yo prestando atención a CADA detalle; Cada sesión con la psicóloga, cada pregunta, cada respuesta se me quedaba con muchísima facilidad en la memoria hasta que conectamos en un tema que ambos nos encanta:
+
+LA COMIDA y particularmente *EL LOMITO*.</p>
+    <div class="numero">- 3 -</div>
+  </div>
+  <div class="pagina" id="pag3">
+    <p>RECUERDO ESPORÁDICO QUE SE ATRAVIESA EN EL RELATO 1/?:<br>
+<br>
+Me acuerdo tu primer semana, justo coincidía un finde largo; Vos eras uno de los principales temas de conversación en casi cualquier círculo cercano o lejano en el gym (y no era para menos). Junto con Simón, Leo, Agus B queríamos ir a entrenar ese sábado o viernes que estaba cerrado. Leo me busca por la entrada a la estanzuela, compramos medialunas y salimos para el gym; Ahí nos esperaban Agus y Simon. Entramos, pusimos música, armamos 2 mates, picamos unos criollos/chipas y nos pusimos a muscular como unos animales. <br>
+Tu humilde escritor no tuvo mejor idea que enviarte una foto diciéndote que entrenes vos. OBVIO te cagaste de risa y dijiste que eramos unos manijas. Yo te mandé foto de los criollos y chipas y te dije "si te llegas ahora todavía queda" me sentí el más winner si total no ibas a ir, era imposible verte ese finde. <br>
+-Uhhhh terrible, si me hubieras dicho un toque más temprano re iba estoy al pedo en mi casa pero hubiera arreglado antes para los quehaceres acá. <br>
+En efecto, no iba a venir pensé. Gané. <br>
+-Pero ya terminé, en 10 minutos siguen ahí? Es lo que tardo en llegar al gym. <br>
+Pálido, corazón acelerado, PUTA MADRE VA A VENIR???? NO NO NO aborten aborten aborten <br>
++Jajajaja ya estamos por terminar acá sino te decía re de una <br>
+-Que paja, re estaba para los criollitos <br>
+Puta madre qué onda iba a venir posta? Qué mierda hacía si venías????? <br>
+</p>
+    <div class="numero">- 4 -</div>
+  </div>
+  <div class="pagina" id="pag4">
+    <p>(…) <br>
+Podía decirse que se estaba encaminando una "amistad" con algunas charlas personales bastante seguidas. En persona estaba enfocado en hablarte pero cuando no estabas, te stalkeaba bastante seguido como nunca agradecí que un perfil fuese público. Ver tus pocas publicaciones, tus destacadas (TODAS), con tal de verte podía ver las que le dedicabas a tu ex novio. Esto no ocurría poco precisamente... 2 o 3 veces al día, mismas historias, mismo cuerpo, misma belleza, mi obsesión por vos crecía minuto a minuto. Solo mis amigos eran conscientes de ello (de hecho todos estaban bastante embobados con vos) pero nadie hacía nada o mejor dicho lo hacían a su manera.<br>
+Una día normal como cualquiera, yo entrenaba y vos trabajando, venía y te molestaba o te charlaba tranqui con tema Instagram que no me seguías, que no me diste follow. <br>
+- Ah pero bien que entras a ver mis historias. Te vi ahí muy concentrado chusmeando. Cómo bailo bachata Tomi?<br>
+Yo pálido, ojos altones, corazón corriendo 10 kilómetros, cara de poker, no podía creerlo...me descubrieron. Pero cómo? En qué momento? Me aseguré que no estés cerca mientras yo veía tu perfil.<br>
+- Jajajaja esa cara, cómo bailo bachata?<br>
+Yo muerto, me retruco, me fui con esa expresión a recoger mi dignidad y posterior a entrenar.<br>
+<br>
+Mientras estiraba, no podía creer lo que acababa de pasar nunca nadie alguien me había sido tan directa tan "le chupa un huevo" nadie nunca me había toreado. Yo siempre me acerco y te deposito en mi mano pero ahora qué qué qué pasó? No entiendo nada; Pero no me puedo ir asi de cogido por la virga ésta QUIÉN SE PIENSA QUE ES? <br>
+<br>
+Me dirigí a la recepción.<br>
++SÍ ME DESCUBRISTE SÍ, CUÁL HAY? SÍ, VI TU HISTORIA<br>
+-jajajajja ahhh viste, te ví!!!!!!<br>
++Cuándo? Si no la ví acá <br>
+-Agregando historias destacadas, subí una ayer y la agregué a destacadas. Y ahí abajo me salió que la viste y la viste vaaarias veces a la historia porque me salías primero.<br>
++Nobueno jamás alguien había hecho ese laburo. Caí en tu trampa de loca<br>
+-No es de loca, fue más simple de lo que pensas. Vos solo te mandaste al frente.<br>
++Dios mio… (suspiro)<br>
++Tenes wifi en tu celu? Te llega bien?<br>
+-Sisi por?<br>
++No porque a mi no me anda bien, porque no me llega la notificación de que me seguiste no sé capaz me anda mal<br>
+-jajajajaja dale ya te sigo<br>
+(Bingo?)<br>
+No sabría decirte pero aparentemente sería punto para mí y punto para vos<br>
+Mazzocca: 1<br>
+Maldonado: 1<br>
+Nono, lo tuyo fue increíble se merece más reconocimiento<br>
+Mazzocca: 2<br>
+Maldonado: 0 <br>
+</p>
+    <div class="numero">- 5 -</div>
+  </div>
+  <div class="pagina" id="pag5">
+    <p>+Te parece bien los puntos?<br>
+-Jajajaj de qué puntos hablas?<br>
++Y si vos me hiciste una increíble pero yo no llegué a tanto<br>
+-¿Cómo que no? Me reí con lo que dijiste estuvo bueno tenes punto<br>
+Mazzocca: 2<br>
+Maldonado: 1<br>
++Me parece muy bien<br>
+-Dale ahí te seguí<br>
+<br>
+De pronto lo mejor que me pasó fue que me descubrieras, que huevasos para torearme. Hm curioso verbo pero representa exactamente lo que fue.<br>
+<br>
+Tenía vía libre para stalkear y preguntarte de lo que veía en el perfil. Pero siempre fue más sencillo engancharte por un tema que nos gustaba a los dos.<br>
+<br>
+Cada ocasión que podía comer lomito era suficiente motivo para hablarte, sacarle una foto y decirte "choriiiiiiiiii" cosa de que te mueras de envidia pero con tal de tener una notificación tuya no importaba el qué fuese el disparador de la conversación..</p>
+    <div class="numero">- 6 -</div>
+  </div>
+  <div class="pagina" id="pag6">
+    <p>RECUERDO ESPORÁDICO QUE SE ATRAVIESA EN EL RELATO 2/? <br>
+<br>
+Vino tu padrino de visita a ARG y lo llevaste a comer al carro de Mario. Subiste una historia a Instagram en la mesa con 4 o 6 platos (no recuerdo bien) a lo que yo te pregunto whaaaats por qué tantos platos si son pocos ustedes? con quién fuiste?<br>
+<br>
+******(PRIMERA ESCENA DE CELOS?)******.</p>
+    <div class="numero">- 7 -</div>
+  </div>
+  <div class="pagina" id="pag7">
+    <p>Los días transcurrían con normalidad, pendiente de vos a nivel obsesión picardía algo delicioso y prohibido. Miles de "motivos" para hablarnos, tablero de la luz, faltantes en la caja. Yo obviamente sembraba mi semilla en vos, algunos histeriqueos, algún tema de conversación "sensible" o simplemente SALUDARTE. Algo que implementé con cierta valentía para tocarte, para sentir tu cintura, envolverte con mi mano; Pensé que iba a recibir alguna frenada de carro así como tantas veces me lo has hecho otra "toreada" pero el hecho de que no lo hiciera me devolvía en mi una señal? una confirmación? una aprobación? Yo atento a tu forma de moverte con los demás. Te gusta llamar la atención? Sos piola con todos, conmigo no va a ser distinto. Se acerca a todos? Alguien más la toca parecido a cómo yo lo hago? No me gustaría que asi fuese... de hecho procedería a perder todo el interés en vos. Es lo peor o mejor que me puede pasar? Por una lado mi cabeza dejaría de pensar en vos, de querer tener interacción con vos y podría enfocarme en mi relación, en mi siguiente destino y en mi vida (que estaba tomando el rumbo de un abuelo, esposo, de country con toda su vida apagada y ya destinada). Todavía me acuerdo el día en que me descubriste borrando los chats y te enojaste MAL "que yo no tengo nada que esconder, que vean lo que quieran ver". <br>
+<br>
+"Ah bueno" pensé no está tomando dimensión de que ese chat preguntando por vos, por tu salud, por si venias a entrenar, por si traías merienda podría comprometer a nivel individual (evidente para los del gym) y en nuestras parejas (intenciones de jugueteo?) pero yo me mantuve firme.<br>
+<br>
++Dale que todo el mundo vea también, no es de infiel nos estoy cuidando<br>
+-Si no es nada malo, eso es re de infiel borrar<br>
+<br>
+Y te enojaste. Obvio yo no podía quedarme de brazos cruzados, cómo seguíamos? sin hacer nada? todo normal? muchas dudas pero claramente salí de esa situación con total gracia. Me acerqué después de un rato largo al mostrador y te dije:<br>
+<br>
++Lara cucha, yo sé que no estamos pasando el mejor momento. Solo voy a decir que esta crisis enseña algo y vamos a salir adelante si le ponemos onda.<br>
+<br>
+Y te empezaste a reir. Touché?
+</p>
+    <div class="numero">- 8 -</div>
+  </div>
+<div class="pagina" id="pag8">
+    <p>RECUERDO ESPORÁDICO QUE SE ATRAVIESA EN EL RELATO 3/? <br>
+<br>
+Entre tantas batallas internas que se libraban dia a dia de no saber qué pasaba con vos? la tensión entre nosotros, las sesiones de psicología, el trabajo, la desconexión y las ganas de verte desnuda; Me levanté más decidido a olvidarte y a no seguirte dando bola. Tengo que olvidarte y seguir con lo mío.<br>
+<br>
+Una tarde de gimnasio que no pude entrenar antes de entrar a trabajar me quedé. Vos llegaste con Cami (MELLI), CHOCHA un poco confianzudo pensé ya que no llevabas mucho tiempo ahí. Yo ni bola, saludo frívolo y a lo que yo vine que es muscular asi que me fui A LA OTRA PUNTA. Si buscabas atención te dejo con lacayos que mueren por hacerse los bananas: Agus y Nico. A mi no me molestes.<br>
+<br>
+Iba y volvía por mi celu hasta que vos te diste vuelta de estar hablando con los chicos y me miraste con tanta atención como dispuesta, sirviéndome a mi <br>
+<br>
+-Queres un mate?<br>
++No chori, te agradezco<br>
+<br>
+Gané? La ubiqué un poquito? Le bajé los humos? Senti que debía sentirme bien porque era lo que debía hacer, rechazarte no vincularme más que en el trabajo.<br>
+</p>
+    <div class="numero">- 9 -</div>
+  </div>
+<div class="pagina" id="pag9">
+    <p>(...)<br>
+Que momentos de adrenalina y cómo olvidar la cúspide de ellos: 13/6/2025<br>
+<br>
+Era nuestro primer baile, desakta2. Para ese punto estábamos con muchas idas y vueltas: Yo con ganas de no verte nunca y a su vez de querer pasar con vos todos los días. Dicotomías fuertes en mi cabeza... pero esa noche era distinto porque sabía que vos ibas al baile, que íbamos a estar con amigos, que no íbamos a estar solos (o si) pero era un encuentro cercano más directo sin mostrador, sin gimnasio, sin foto de lomito, nosotros en el grupo y ver cómo se desarrollaba todo. Arrancamos la previa en casa de Valen, yo full black y tomando vodka de durazno con mango loco (elixir) pensando en vos pero pensando que no debería pensar en vos porque esa noche podía ser vértice de MUCHISIMAS COSAS. Se acercaba la hora de irnos y yo sin noticias tuyas. Te escribo para saber de vos, si había que autorizarte (propietario's task), si ya venías, si estabas tomando; A lo que me respondes:<br>
+-Choriiiiii, sisi hay que autorizarme. Voy en un rato, están tomando algo?<br>
++Yo estoy con vodka y ta pegando lindo<br>
+-A mi el vino me pegó lindo che<br>
++Bueno dale veni que se acaba acá<br>
+Esperar un rato a que te tomes el uber para llegar<br>
++Podes comprar hielo o no pinta?<br>
+-Voy a 2 por hora pero le digo de frenar a comprar<br>
++Nono fue, llega no más<br>
+(…)<br>
+-Ya me bajé estoy caminando, cómo es la casa?<br>
+(…)<br>
+-Creo que estoy afuera<br>
+<br>
+Todavía me acuerdo de cuando me asomé a abrirte la puerta del costado, cagada de frío venías pero hecho una diosa (puta madre pensé):<br>
++Chori por acá<br>
+Nos saludamos y pasaste. Por dentro solo podía pensar en lo hermosa que estabas pero yo iba a ser fuerte no iba a caer (tan fácil) en tus encantos. No recuerdo si llegaste a tomar algo, creo que sí pero no es una certeza. Nos esperaban para llevarnos, algunos en uber y otros en otros autos.
+Llegamos al baile, pasamos y nos reagrupamos todos. Qué se hace? Ir a comprar "vueltas" de vino (yo ni enterado de ello). Todo transcurría normal, por ahí te miraba un poquito, un poquito la cola, un poquito las piernas, un poco los brillos de tu escote, un poquito tu cara hermosa. Pasaron situaciones particulares en esa noche, por ejemplo te perdiste por mucho tiempo y cuando nos encontraste saltaste de felicidad... Hubo mucho trago esa noche, mucho alcohol que ayudó a bajar un poco todas las alarmas, todos los sensores y un poco dé rienda suelta a lo que tanto se "buscaba" a lo que tanta tensión se presumía en el ambiente entre nosotros.
+</p>
+    <div class="numero">- 10 -</div>
+  </div>
+<div class="pagina" id="pag10">
+    <p>La noche excelente, la pasé realmente muy bien y no pensé que se podía disfrutar más (claramente me equivoqué). La salida fue desordenada pero fortuita ya que nos cruzamos con Gonza y pudimos volver en su auto. TODOS. Literal. Aldi en el acompañante, Fran sentado atrás con vale arriba, yo subido a la rodilla derecha del agus y vos en la izquierda, obviamente Gonza manejaba. Íbamos al lado literal pegados, el corazón me latía muy fuerte pero enfocado en que no tiene que pasar nada (no tiene que pasar nada) quiero llegar YA YA YA y de pronto apoyas levemente tu cabeza en mi brazo (lo que me acuerdo) y ahí aflojé. Aflojé y dije ésto está pasando? Es real? No sé pero no quiero que se termine nunca. No me voy a quedar atrás y te cruce la mano por tu pierna para acariciarte el cuadricep y la rodilla. Esto está pasando de verdad?? Vos de novia y yo de novio QUEEEEEEE. Qué significa esto? Hay algo más acá? AAAAAAA solo quiero seguir así hasta el fin de los tiempos, hoy muero esta noche; Y si muero así, moriría 1000 veces más. No quería llegar más... por suerte el destino nos hizo desviarnos por un camino más largo para disfrutar unos minutos más de tu piel acariciándome y recibiendo de mi cariño. No sé si estabas dormida o ebria pero estabas conmigo y no iba a dejar que nada malo te pase... pero ese papel no me correspondía y eso me daba impotencia y hasta cierta bronca con algunos toques de tristeza. Llegamos a la Estanzuela, entramos a lo de la Vale, cada uno para su casa... Yo me volvía con Agus en su auto pero había que acercarte a vos hasta la casa de Juan que casualmente estaba dando vueltas en la jeep. Sí, a las 6 AM <br>
++Hacele seña de luces Agus - Dije.<br>
+Se frena al lado del auto, vos te subiste y ahí se acabó el cuento de hadas. Ni bien salimos del barrio le conté al Agus la situación.<br>
+<br>
++Amigo, me vine haciendo mimos con la Lara.... WTFFFFFFFFFFF<br>
+-Jajaja cómo eso?<br>
++No sé pero yo le apretaba la pierna y ella me apretaba la mano, como confirmando que estábamos despiertos y en la misma<br>
+-Para mí ya está amigo, tenes que jugar ahí<br>
++No hay chances bldo pero estoy muy flasheado ahora<br>
+-Jajajajja ahora te dormís y ves qué onda<br>
+(Llegando a mi casa)<br>
++Veremos amigo... gracias bldo, cuídate<br>
+-Nos vemos perrito<br>
+<br>
+Entro a mi casa esperando un msj tuyo, un algo, una confirmación, lo que sea: Una señal, una señal de que lo que ocurrió no lo soñé y fue así y ambos conectábamos con eso. Nada. Bueno por las dudas me meto a bañar, me lavo los dientes, seguro me habla. Nada. Algo dentro mío me daba la seguridad de que no ibas a dormir con tu novio (quizás su comportamiento en el baile) sumado a lo que ocurrió en el auto... No soy de ir tan lejos ni faltar el respeto pero esa noche en especial quería dormir con vos, no garchar, no intimar. Solo sentir tu piel desnuda junto a la mía. Hasta me había imaginado qué decirte:
+*No sé si es infidelidad...posiblemente lo sea pero hoy solo quiero descansar a tu lado, vestidos o desnudos pero a tu lado*
+No me puedo quedar de brazos cruzados ya me dió el inicio, tengo que jugar con esto. Escribo mensaje en el grupo (para justificar) el siguiente mensaje a tu chat individual<br>
++Choriii, todo OK?<br>
+Sin respuesta... No me podía dormir así, esperé una hora más y me llegó:<br>
+-Chorii, sisi todo ok. Gracias por preocuparte<br>
+Ahí me contaste que no estabas en la casa de tu ex que seguías un toque en pedo pero que todo se había ido a la mierda. Estábamos cansados y atravesados por diversas situaciones pero dale, decime de dormir juntos...nada, nada nada hmmm capaz si la picanteo un poco activa: Entre muchos jajaja e ironías te dije "buenos brillos" como intento para encarar hacía ese lado pero nada... Ok será dormir... quedamos en un más tarde te hablo.
+</p>
+    <div class="numero">- 11 -</div>
+  </div>
+<div class="pagina" id="pag11">
+    <p>(Al día siguiente)<br>
+<br>
+Nada, nada durante el día. Yo no paraba de hablar de lo que había pasado. Hablé con el Agus, con la Aldi, con el Fran Grego... solo quería no pensar más en vos. Llegué a esa conclusión sí, la cortamos acá. Esto no puede volver a pasar. <br>
+*(Mensaje tuyo)* <br>
++AAAAAAAAAAAAAAAAAAAAAAAAAAAAA<br>
+*(Comprobante de transferencia)*<br>
++a<br>
+Bueno tranqui no pasa nada. (si pasaba)<br>
+*Foto de lomito para no perder la tradición* y a otra cosa...<br>
+<br>
+Al parecer había más química de la que se sentía desde dentro, de hecho mucha gente de afuera lo veía y percibía. Todo color de rosa hasta que vos cortas tu relación.<br>
+Vos estabas triste...romper un vínculo nunca es fácil, entiendo que los últimos respiros de la relación fueron un bodrio y que por ello se termina pero costaba un montón. Al final compartir con alguien por mucho o poco tiempo, mientrás haya sido de calidad, pesa y hace que el adiós sea algo doloroso. Y esa noche fue complicada, por todo lo que vivimos y lo que viviste individualmente.<br>
+
+Pero comenzaba otra semana nueva. Cómo olvidar lo que había pasado en el auto? Yo estaba FASCINADO, ENCANTADO, perdidamente embobado con lo del finde. TODOS lo sabían, Agus, Aldi, Andres, Juanse y creo que hasta la Clau (creo). Había muchas opiniones al respecto pero todas coincidían que no era algo "suelto" algo del momento. Había una especie de gris donde era che estamos de novios (vos no) y qué hacemos haciendo esto?. Tras ese finde fue distinto porque tu situación cambió pero pienso que no tenías tiempo de sentir algo por lo del auto ya que estabas en momentos super particulares.<br>
+
+Entonces todo lo que OCURRA entre nosotros iba a ser mi culpa, ese fue un punto crucial de decir bueno CORTO CON ESTO de una. Yo no tengo que estar haciendo esto, yo ya tengo novia, no tengo que estar haciendo esto pero ahí está el problema. No debería estar haciéndolo pero era lo que quería hacer. Qué es eso de "me tengo que ir porque me esperan" y aún así ir a querer comprarte algo a vos para que vos comas? Poniéndote canciones de Juan Luis Guerra para que levantes el ánimo? Qué hacemos charlando hasta las 3 AM?<br>
+
+Era algo recontra evidente y que tenía que reventar de alguna forma... Todos me decían lo mismo, "hagan algooooooooooooooo" esto no se puede NO VIVIR así. Tengo hasta recuerdos de recordarme a la Clau diciéndome algo parecido a: "Entonces la respuesta ya está dada, pero hace las cosas bien"<br>
+<br>
+Cómo renunciar a una estructura de vida a la que no me sentía parte, donde no me encontraba más que como una amistad o compañía pero no como un proyecto, a una historia que no tenía ni media década pero que ya sabia el inminente final monótono? Decirlo era sencillo, simplemente abandonar ese lugar. Las decisiones son un suicidio y siempre algo nace de cada una y algo muere.
+</p>
+    <div class="numero">- 12 -</div>
+  </div>
+<div class="pagina" id="pag12">
+    <p>Ese día del amigo fue nuestro segundo baile de desakta2 (en la vida y juntos) donde yo estaba en una situación saturada y perdida en mi cabeza y vos no estabas mal precisamente pero no sé qué tan estable estabas. Pero bueno, vemos qué onda... Mucha miradita inofensiva en la previa, buen outfit, olías riquísimo, digo bueno me preparo así nos vamos a la previa de la Aldi medio rápido y jugado porque ya era tarde pero allá fuimos. Llegamos a tomar uno o 2 vasos de vodka y salimos para el baile hasta que veo que Lara Mazzocca subió UNA HISTORIA EN MI BAÑO y dije WHAAAAATS esta es mi oportunidad de moverme. Una contestadita rapidonga y me cambio de auto. Llegamos a Palacio Alsina en vehículos distintos y ni bien entramos nos separamos del grupo. Algunos saludando amistades, otros se habían ido con su flia y nosotros juntos... "mierda" pensé repentinamente pero bueno, yo controlo.<br>
+<br>
+Era tomar nosotros solos, no separarnos (así no nos perdíamos guiño guiño) y mandarte a "comprar" a vos porque se ve que siendo una diosa te dan bebidas gratis. Vasito va, vasito viene y nos reagrupamos con los chicos peeero había muy poco espacio, un mundo de gente, que pasaba y golpeaba, molestaba. En ese momento yo dije: No nadie le va a hacer nada y te agarré de la cintura. Te traje cerca mío y vos te pegaste apoyándome la mano en el pecho.<br>
+Clarísima primer señal que está todo OK, obvio para no ser tan notorio te soltaba cuando no pasaba gente pero desde ese momento vos ya fuiste mía. Así lo fui implementando, pasaba gente y sola me buscabas. La mano de a poquito empezaba a bajar ya no era solo la cintura, comenzaba a rozar la cola pero no podría ser tan directo asi que implementé la mano en el bolsillo de la cola. Que para mi fortuna, tuvo una aceptación perfecta ya que no me dijiste nada, no me la sacaste, no me miraste raro y te sentía muy cómoda y tranquila.<br>
+Qué estaba pasando? Por fin se había dado rienda suelta a tanto deseo? A tantas ganas, tanto querer y no poder. Estábamos haciendo algo mal? Claro que no, pero qué era toda esta sensación desatada. El corazón a mil, la cabeza fresca y un deseo increíble de que por fin esto esté ocurriendo.<br>
+Pero no nos perdamos, estamos en plena fiesta... Me voy al baño y vuelvo le dije a la Aldi. A lo que ella me dijo:<br>
+-Espera... ah sí, tenes las dos manos. Me parecía amigo que se te había cortado una.<br>
++JAjajajajajja daaaa hdp<br>
+<br>
+Para mi vuelta me sorprendo con que la señorita Lara Mazzocca estaba vistiendo otro abrigo que no sea el mío. DIOS como si tuviera que explicarle detalladamente eso, manifesté mi descontento con la respectiva y le dije devolvé eso, si tenes frío me pedís a mi MI CAMPERA. Entiendo que estabas muerta de frío pero no, no va así la situación. Ya entraste en mi territorio, ya sos mía, yo debo solucionar esas situaciones.<br>
+La fiesta llegaba a su fin y qué íbamos a hacer? No lo sabía pero no iba a quedar ahí. Volvimos en el auto de Agus, vos adelante y yo atrás (2do error) DIOSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS pero ya había mensajes de por medio, declaraciones, confesiones, risas, picanteos, directas MUY directas y un after ya confirmado, obviamente después del respectivo Mac.<br>
+Comimos las hamburguesas en mi casa y fue la cena MÁS LARGA de la historia. Le escribí en mi celu al Agus "La Lara se queda, después se va en uber" y ahí medio que se agilizó todo el proceso. Una vez que cierro la puerta despidiendo al Agus dije OK estamos solos. Sediento de clavarte el colmillo y por fin hablar directamente con vos nos dimos un beso medio apurado porque vos estabas acomodando la mesa. Yo no sabía que íbamos a intimar tan directo, no tenía preservativos a lo que recurrí a una de mis grandes salvaciones: Ramiro.<br>
+Entro a la pieza de él directo sin saber si estaba durmiendo/jugando/culeando y le muestro en el telefono un msj que dice: Tenes forros? Mañana te explico y te los devuelvo. A lo que me dijo que en su cajón había, que busque ahí. Un forro texturizado.<br>
+Volví a mi pieza y te dije que tenía uno texturizado y me dijiste que bueno, peor es nada...
+</p>
+    <div class="numero">- 13 -</div>
+  </div>
+<div class="pagina" id="pag13">
+    <p>A día de hoy no me acuerdo muy bien qué ocurrió esa noche pero si me acuerdo de una sensación de ver lo más hermoso del mundo cuando te sacaste el top, recuerdo que lo hicimos, fue una sensación muy extraña pero super satisfactoria. Quisiera recordar este momento a tu lado riéndonos en Rómulo.<br>
+********(SIGUIENTE CITA?)********.</p>
+    <div class="numero">- 14 -</div>
+  </div>
+<div class="pagina" id="pag14">
+    <p>RECUERDO ESPORÁDICO QUE SE ATRAVIESA EN EL RELATO 4/4 <br>
+<br>
+Finalizando este escrito no quería pasar por alto quizás algunos "detalles" que ocurrieron en nuestra relación. No hablamos de cosas heavys o grandes (porque no recuerdo alguna QUE NO SEA mencionada en este escrito) sino de algo más que avoca a nuestro aprendizaje individual llevado al nuevo vínculo que estamos creando y viviendo.<br>
+<br>
+Algo tan diminuto como puede ser: La manera en que nos tenemos agendados.<br>
+<br>
+Para muchas personas es polémico cuanto menos, ya que se esperaría algo como: "amor" "mi amor" "cielo" "corazón" o algún adjetivo tierno que denota el cariño y la confianza que nos tenemos. Nosotros como buena pareja exploradora lo intentamos, intentamos cambiar la forma en que nos agendamos pero algo no cuadraba... no se sentía genuino, no se sentía cómodo. Fue algo que ambos sentimos, comunicamos y cambiamos. Volvimos a nuestro nombre completo y un corazón. No porque nos amemos menos o algo así sino por la sensación, ese cosquilleo de que te vibre el telefono y ver que "Lara Mazzocca" o "Tomas Maldonado" te haya escrito nos transportaba al momento en que nosotros nos hablábamos sin ser algo y estando en otras relaciones. Se sintió tan bien ese pequeño cambio que hasta el día de hoy me sorprende... Cómo es tan sencillo coincidir con la persona correcta? Cómo es de importante la confianza en la pareja que nos da igual lo que piensen las personas. Fue eso, simple, nos agregamos un corazón; Haciendo saber que HOY hay algo más que un simple mensaje.
+</p>
+    <div class="numero">- 15 -</div>
+  </div>
+<div class="pagina" id="pag15">
+    <p>Luego de ese día vinieron hitos importantísimos en nuestra historia. Cumpleaños de mi hermana, tu cumpleaños, primer viaje juntos a las Rosas, "liberación" de la pareja, postergo de mi viaje a Australia, muchísimos bailes a desakta2, muchísima comida rica, MUCHISIMA pasión (por no decir otras palabras) entre nosotros PERO siempre reconociendo que somos una elección diaria. Siento que con vos conecté de una forma increíble y que siempre estás conmigo, siempre pensamos algo parecido y siempre terminamos riéndonos de la misma tontería. Hoy celebro tu cumpleaños a la distancia...con un gusto a pronto reencuentro. Intenté explayarme lo más que pude y mi memoria me acompañó. Hoy, tras casi 3 meses de haber iniciado este regalo me gustaría darle un punto final, no por cliché ni por falto de ideas sino para que la próxima vez que nos veamos podamos hacerlo juntos. Abrazados, riéndonos, enterándonos de más declaraciones que día a día sorprenden. Espero que este relato refresque tu memoria, reviva ciertas experiencias y quieras repetirlo siempre que puedas. Quiero que sepas que JAMÁS me pude haber imaginado que el AMOR se vivía de esta forma a tu lado, tan espontáneo, tan orgánico y recíproco. Te amo con todo lo que soy, gracias por elegir caminar a mi lado <3.</p>
+    <div class="numero">- 16 -</div>
+  </div>
+
+  <!-- controles -->
+  <div class="controles">
+    <button onclick="anterior()">⬅ Página Anterior</button>
+    <button onclick="siguiente()">Página Siguiente ➡</button>
+  </div>
+</div>
+
+<script>
+// abrir libro
+function abrirLibro() {
+  document.getElementById("inicio").style.display = "none";
+  document.getElementById("escena").style.display = "flex";
+  mostrarPagina();
+  document.getElementById("musica").play(); // inicia música
+}
+
+// pasar páginas
+let totalPaginas = 16;
+let paginaActual = 0;
+
+function mostrarPagina() {
+  for (let i = 0; i < totalPaginas; i++) {
+    document.getElementById("pag" + i).style.display = (i === paginaActual) ? "block" : "none";
+  }
+}
+
+function siguiente() {
+  if (paginaActual < totalPaginas - 1) {
+    paginaActual++;
+    mostrarPagina();
+  }
+}
+
+function anterior() {
+  if (paginaActual > 0) {
+    paginaActual--;
+    mostrarPagina();
+  }
+}
+
+// estrellas animadas
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let estrellas = [];
+for (let i = 0; i < 250; i++) {
+  estrellas.push({x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.5, v: Math.random() * 0.3});
+}
+
+function animar() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "white";
+  estrellas.forEach(e => {
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+    ctx.fill();
+    e.y += e.v;
+    if (e.y > canvas.height) e.y = 0;
+  });
+  requestAnimationFrame(animar);
+}
+animar();
+</script>
+
+<script>
+window.onload = function() {
+    window.open(
+        "https://open.spotify.com/playlist/71dGz7mR2KPbToMZ2XrXpU?si=019e511b99b94195&pt=e1c770310fcbc7134f016a5ac0f4df68"
+    );
+};
+</script>
+</body>
+</html>
